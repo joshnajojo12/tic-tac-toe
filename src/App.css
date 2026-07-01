@@ -1,0 +1,510 @@
+/* ============================================
+   CSS Variables — Light & Dark Themes
+   ============================================ */
+
+:root,
+[data-theme='light'] {
+  --font-family: 'Poppins', system-ui, sans-serif;
+
+  --bg-gradient-1: #667eea;
+  --bg-gradient-2: #764ba2;
+  --bg-gradient-3: #f093fb;
+
+  --glass-bg: rgba(255, 255, 255, 0.18);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);
+
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a4a68;
+  --text-muted: #6b6b8a;
+
+  --card-bg: rgba(255, 255, 255, 0.72);
+  --card-border: rgba(255, 255, 255, 0.6);
+
+  --square-bg: rgba(255, 255, 255, 0.55);
+  --square-hover: rgba(255, 255, 255, 0.85);
+  --square-border: rgba(255, 255, 255, 0.5);
+
+  --color-x: #e74c3c;
+  --color-o: #3498db;
+  --color-win: #27ae60;
+  --color-draw: #f39c12;
+
+  --btn-primary-bg: linear-gradient(135deg, #667eea, #764ba2);
+  --btn-primary-hover: linear-gradient(135deg, #5a6fd6, #6a4190);
+  --btn-toggle-bg: rgba(255, 255, 255, 0.35);
+  --btn-toggle-hover: rgba(255, 255, 255, 0.55);
+}
+
+[data-theme='dark'] {
+  --bg-gradient-1: #0f0c29;
+  --bg-gradient-2: #302b63;
+  --bg-gradient-3: #24243e;
+
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+
+  --text-primary: #f0f0f5;
+  --text-secondary: #c8c8d8;
+  --text-muted: #9898b0;
+
+  --card-bg: rgba(30, 30, 50, 0.75);
+  --card-border: rgba(255, 255, 255, 0.1);
+
+  --square-bg: rgba(255, 255, 255, 0.08);
+  --square-hover: rgba(255, 255, 255, 0.16);
+  --square-border: rgba(255, 255, 255, 0.12);
+
+  --color-x: #ff6b6b;
+  --color-o: #54a0ff;
+  --color-win: #2ecc71;
+  --color-draw: #f1c40f;
+
+  --btn-primary-bg: linear-gradient(135deg, #667eea, #764ba2);
+  --btn-primary-hover: linear-gradient(135deg, #7588f0, #8558b5);
+  --btn-toggle-bg: rgba(255, 255, 255, 0.1);
+  --btn-toggle-hover: rgba(255, 255, 255, 0.18);
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: color 0.3s ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ============================================
+   App Layout
+   ============================================ */
+
+.app {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.app__background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    var(--bg-gradient-1) 0%,
+    var(--bg-gradient-2) 50%,
+    var(--bg-gradient-3) 100%
+  );
+  background-size: 200% 200%;
+  animation: gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.app__container {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.app__footer {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  box-shadow: var(--glass-shadow);
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header__icon {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.header__controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+
+.btn {
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.625rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  background: var(--btn-primary-bg);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn--primary:hover {
+  background: var(--btn-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+}
+
+.btn--toggle {
+  padding: 0.5rem 0.875rem;
+  background: var(--btn-toggle-bg);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.btn--toggle:hover {
+  background: var(--btn-toggle-hover);
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   Game Card
+   ============================================ */
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem 1.5rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: 1.25rem;
+  box-shadow: var(--glass-shadow);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* ============================================
+   Status
+   ============================================ */
+
+.status {
+  text-align: center;
+  width: 100%;
+}
+
+.status__message {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.status__message--winner {
+  color: var(--color-win);
+  animation: pulse 1.5s ease infinite;
+}
+
+.status__message--draw {
+  color: var(--color-draw);
+}
+
+.status__moves {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* ============================================
+   Board & Squares
+   ============================================ */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+}
+
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--square-bg);
+  border: 2px solid var(--square-border);
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+}
+
+.square:hover:not(:disabled) {
+  background: var(--square-hover);
+  transform: scale(1.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.square:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.square:disabled {
+  cursor: default;
+}
+
+.square__mark {
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 700;
+  animation: markAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.square--x .square__mark {
+  color: var(--color-x);
+  text-shadow: 0 2px 10px rgba(231, 76, 60, 0.3);
+}
+
+.square--o .square__mark {
+  color: var(--color-o);
+  text-shadow: 0 2px 10px rgba(52, 152, 219, 0.3);
+}
+
+.square--winning {
+  background: rgba(39, 174, 96, 0.25);
+  border-color: var(--color-win);
+  animation: winGlow 1s ease infinite alternate;
+}
+
+@keyframes markAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-15deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes winGlow {
+  from {
+    box-shadow: 0 0 8px rgba(39, 174, 96, 0.4);
+  }
+  to {
+    box-shadow: 0 0 24px rgba(39, 174, 96, 0.8);
+  }
+}
+
+/* ============================================
+   Statistics Card
+   ============================================ */
+
+.stats-card {
+  padding: 1.25rem 1.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  box-shadow: var(--glass-shadow);
+  transition: background 0.3s ease;
+}
+
+.stats-card__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.stats-card__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.875rem 0.5rem;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: transform 0.25s ease;
+}
+
+.stat:hover {
+  transform: translateY(-2px);
+}
+
+.stat__label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat__value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.stat--x .stat__value {
+  color: var(--color-x);
+}
+
+.stat--o .stat__value {
+  color: var(--color-o);
+}
+
+.stat--draw .stat__value {
+  color: var(--color-draw);
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 480px) {
+  .app {
+    padding: 1rem;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .header__brand {
+    justify-content: center;
+  }
+
+  .header__controls {
+    justify-content: center;
+  }
+
+  .game-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .board {
+    gap: 0.5rem;
+  }
+
+  .stats-card__grid {
+    gap: 0.5rem;
+  }
+
+  .stat__value {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .app__container {
+    max-width: 520px;
+  }
+
+  .header__title {
+    font-size: 1.75rem;
+  }
+
+  .status__message {
+    font-size: 1.4rem;
+  }
+}
